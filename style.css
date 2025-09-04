@@ -1,0 +1,101 @@
+
+:root{
+  --bg:#fde8c9;
+  --ink:#3b2a1b;
+  --ink-2:#5a4433;
+  --accent:#d8641a;
+  --accent-2:#f1a340;
+  --card:#fff3e1;
+  --radius:16px;
+  --shadow:0 6px 20px rgba(59,42,27,.12);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji','Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.6;
+}
+h1,h2,h3,h4{font-family: Calistoga, Georgia, serif; line-height:1.15; margin:0 0 .5rem}
+h1{font-size:clamp(2rem,4vw,3rem)}
+h2{font-size:clamp(1.5rem,3vw,2.25rem)}
+h3{font-size:1.25rem}
+a{color:inherit;text-decoration:none}
+
+.container{width:min(1100px,92%);margin:auto}
+.centered{text-align:center}
+
+.site-header{
+  position:sticky;top:0;background:var(--bg);z-index:10;border-bottom:1px solid rgba(0,0,0,.06)
+}
+.nav{display:flex;align-items:center;gap:1rem;padding:1rem 0}
+.brand{font-family: Calistoga, serif; font-size:1.5rem}
+.links{margin-left:auto;display:flex;gap:1.25rem;align-items:center}
+.links a{padding:.4rem .6rem;border-radius:10px}
+.links a:hover{background:rgba(0,0,0,.06)}
+
+#nav-toggle{display:none}
+.burger{display:none; cursor:pointer}
+.burger span{display:block;width:26px;height:3px;background:var(--ink);margin:5px 0;border-radius:2px}
+
+@media (max-width:820px){
+  .burger{display:block;margin-left:auto}
+  .links{position:absolute;inset:60px 0 auto 0;display:grid;gap:0;background:var(--bg);border-bottom:1px solid rgba(0,0,0,.06);transform:scaleY(0);transform-origin:top;transition:.2s}
+  #nav-toggle:checked ~ .links{transform:scaleY(1)}
+  .links a{padding:1rem}
+}
+
+.hero{padding:2rem 0 1rem}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+.hero-media img{width:100%;border-radius:var(--radius);box-shadow:var(--shadow)}
+.hero-copy p{color:var(--ink-2)}
+.cta-row{display:flex;gap:.75rem;margin-top:1rem}
+
+.page-hero{padding:2.75rem 0 1.5rem}
+.page-hero.slim{padding:1.5rem 0}
+.page-hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+@media (max-width:900px){
+  .hero-grid, .page-hero-grid{grid-template-columns:1fr}
+}
+
+.section-title{margin:1.25rem 0 .75rem}
+
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(4,1fr)}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.cards.products .product{background:var(--card)}
+.card{padding:1rem;border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+.card.icon .icn{font-size:2rem;margin-bottom:.25rem}
+
+.cards.products.big .product{padding:1.25rem}
+.price{font-weight:700;margin:.4rem 0}
+.cart{margin:2rem 0;padding:1rem;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow)}
+
+@media (max-width:900px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .cards.three{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .cards{grid-template-columns:1fr}
+}
+
+.timeline{display:grid;gap:.5rem;margin:1rem 0}
+.timeline .tl-item{background:#fff;padding:.75rem;border-radius:12px;box-shadow:var(--shadow)}
+.timeline .tl-item span{font-weight:700;margin-right:.5rem}
+
+.site-footer{margin-top:2rem;border-top:1px solid rgba(0,0,0,.06)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1rem;padding:1.5rem 0}
+.footer-grid h4{margin-bottom:.25rem}
+.tiny{font-size:.875rem;text-align:center;padding:.75rem 0;border-top:1px solid rgba(0,0,0,.06)}
+
+.btn{display:inline-block;border:2px solid var(--ink);padding:.6rem 1rem;border-radius:12px;font-weight:700}
+.btn-sm{padding:.45rem .75rem;font-size:.95rem}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:white}
+.btn-primary:hover{filter:brightness(0.95)}
+.btn-ghost{background:transparent}
+.form{display:grid;gap:.8rem}
+.form-row{display:grid;gap:.35rem}
+input,textarea{padding:.65rem .75rem;border:1px solid rgba(0,0,0,.18);border-radius:10px;background:#fff}
+.contact{display:grid;grid-template-columns:2fr 1fr;gap:1rem}
+@media (max-width:900px){.contact{grid-template-columns:1fr}}
